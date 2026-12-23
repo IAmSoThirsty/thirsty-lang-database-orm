@@ -1,0 +1,553 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Native schema builder",
+    "contract": "Real Thirsty-Lang model declarations compile into SQLite DDL.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.SCHEMA",
+        "expected": "Schema evaluation creates no file.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ORM.MIGRATION",
+        "expected": "Migrations create the declared tables and preserve version-one data.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Versioned migrations",
+    "contract": "Forward migration and safe rollback are transactional.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.MIGRATION",
+        "expected": "Forward and backward migrations preserve expected data.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ORM.SAFE-ROLLBACK",
+        "expected": "No migration removes a populated added table.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Query builder",
+    "contract": "Bound values and projected fields support bounded structured filters, ordering, pagination and aggregates.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.QUERY",
+        "expected": "Punctuation remains ordinary data; filtering and aggregates work.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Relationship mapping",
+    "contract": "Real joins implement one-to-many, many-to-many, through and polymorphic lookups.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.RELATIONSHIPS",
+        "expected": "Supported relation traversals resolve and missing polymorphic targets refuse.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Transactions and enforcement",
+    "contract": "Local grants are checked in the native runtime; audit and write succeed or roll back together.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.ATOMIC",
+        "expected": "A second invalid write rolls back the first.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ORM.AUDIT",
+        "expected": "Audit failure leaves data untouched.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ORM.DENIAL",
+        "expected": "A read grant cannot write and denial never opens a new DB.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ORM.TARL",
+        "expected": "Native model output is refused without policy.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Soft deletion",
+    "contract": "Soft delete hides rows from ordinary queries and restoration makes them visible.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.LIFECYCLE",
+        "expected": "Update, delete, restore and audit pass.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "SQLite backend",
+    "contract": "Real SQLite is the verified local backend.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.ATOMIC",
+        "expected": "Foreign key integrity and rollback exercised on SQLite.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Connection pooling",
+    "contract": "This CLI opens bounded short-lived connections; pooled connections are not implemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.OPEN",
+        "expected": "No unsupported compatibility claim is made; completion requires a separate implementation and runtime evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "PostgreSQL backend",
+    "contract": "Not implemented or verified in this SQLite rebuild.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.OPEN",
+        "expected": "No unsupported compatibility claim is made; completion requires a separate implementation and runtime evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "MySQL backend",
+    "contract": "Not implemented or verified in this SQLite rebuild.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.OPEN",
+        "expected": "No unsupported compatibility claim is made; completion requires a separate implementation and runtime evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATABASEORM-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-database-orm",
+    "owner": "Thirsty",
+    "title": "Remaining legacy interface",
+    "contract": "No raw query API, group/having builder, automatic model accessors, relation sync, ORM class syntax compatibility or separate seed DSL is claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "c20b325e0535d217af770ee7872b1651dbd1116a",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ORM.OPEN",
+        "expected": "No unsupported compatibility claim is made; completion requires a separate implementation and runtime evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

@@ -1,0 +1,30 @@
+Profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16
+Source tag revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Frozen corpus SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.ORM.SCHEMA
+PASS PROD.ORM.MIGRATION
+PASS PROD.ORM.SAFE-ROLLBACK
+PASS PROD.ORM.QUERY
+PASS PROD.ORM.RELATIONSHIPS
+PASS PROD.ORM.ATOMIC
+PASS PROD.ORM.AUDIT
+PASS PROD.ORM.DENIAL
+PASS PROD.ORM.LIFECYCLE
+PASS PROD.ORM.TARL
+10/10 checks passed.
+
+Verified packaged CLI and pip check.
+Candidate wheel SHA-256: 5b69526b1ff0af89ba2c590a114eeaf2160e91b139bffc9f51680b9f80312b73
+
+Reviewed implementation file hashes:
+a08e8037a3f2e5e582565d68027ece74d48e6e6512393546ccdab4e944fb5e58  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_orm/__init__.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_orm/authority.tarl
+786240193de909038cc096d5964e6f5b26fec816a170800a960387dd9d14f02c  src/tl_orm/cli.py
+b7f6a078884605858baddde4a15635d77a0100c593cf445b3ccd6f00d7438553  src/tl_orm/models.thirsty
+32b96216658a30d8368a57726aafa49219cd780de2c5a1796f33b50a83490bf4  tests/verify.py
+
+Scope: SQLite on Linux. PostgreSQL, MySQL and pooling unimplemented.

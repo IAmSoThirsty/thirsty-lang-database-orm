@@ -1,0 +1,39 @@
+module orm_models: governed
+import "thirst::json" as json
+
+glass col(name, kind, flags) { return {"name":name,"kind":kind,"flags":flags} }
+glass table(name, columns) { return {"table":name,"columns":columns} }
+glass models() {
+    return [
+        table("authors",[col("id","integer","pk"),col("name","text","required"),col("deleted_at","text","nullable")]),
+        table("posts",[col("id","integer","pk"),col("author_id","integer","authors"),col("title","text","required"),col("deleted_at","text","nullable")]),
+        table("tags",[col("id","integer","pk"),col("name","text","unique"),col("deleted_at","text","nullable")]),
+        table("post_tags",[col("id","integer","pk"),col("post_id","integer","posts"),col("tag_id","integer","tags")]),
+        table("comments",[col("id","integer","pk"),col("subject_type","text","required"),col("subject_id","integer","required"),col("body","text","required"),col("deleted_at","text","nullable")])
+    ]
+}
+glass verdict(input) {
+    thirsty (input.op == "schema") { return "schema" }
+    thirsty (input.op == "query" or input.op == "related" or input.op == "audit") {
+        thirsty (input.read) { return input.op }
+        return "deny"
+    }
+    thirsty (input.op == "migrate") {
+        thirsty (input.migrate) { return "migrate" }
+        return "deny"
+    }
+    thirsty (input.op == "transaction") {
+        thirsty (input.write) { return "transaction" }
+        return "deny"
+    }
+    return "deny"
+}
+
+glass process(input) {
+    drink action = verdict(input)
+    thirsty (action == "deny") { return {"action":"deny"} }
+    return {"action":action,"models":models()}
+}
+drink mut wire: String
+sip wire
+pour json.stringify(process(json.parse(wire)))
